@@ -6,7 +6,6 @@ license-file:    LICENSE
 maintainer:      conao3@gmail.com
 author:          conao3
 build-type:      Simple
-extra-doc-files: CHANGELOG.md
 
 executable hasp
     main-is:          Main.hs
