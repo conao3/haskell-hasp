@@ -1,4 +1,12 @@
-# hasp
+<p align="center"><img src="docs/assets/banner.png" alt="hasp: A small Lisp interpreter written in Haskell" width="880"></p>
+
+<p align="center"><strong>A small Lisp interpreter written in Haskell</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/haskell-hasp" alt="License"></a> <a href="https://github.com/conao3/haskell-hasp/stargazers"><img src="https://img.shields.io/github/stars/conao3/haskell-hasp?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#getting-started">Getting Started</a> | <a href="#language-features">Language Features</a> | <a href="#license">License</a></p>
+
+<h1>hasp</h1>
 
 A minimal Lisp interpreter written in Haskell. The name combines "Haskell" and "Lisp" to reflect its dual heritage.
 
