@@ -18,13 +18,13 @@ hasp implements a small but functional subset of Lisp with support for:
 - Conditionals with `if`
 - Variable bindings with `def`
 - First-class functions with `lambda`
-- Quote expressions
+- Unevaluated data with `quote`
 
 ## Getting Started
 
 ### Prerequisites
 
-- GHC 9.4 or later
+- GHC 9.12 with `base` 4.21.3.0 or newer within the 4.21 series
 - Cabal 3.0 or later
 
 ### Building
@@ -39,7 +39,35 @@ cabal build
 cabal run hasp
 ```
 
-This starts an interactive REPL where you can evaluate Lisp expressions.
+The REPL reads one expression per line. Blank lines are ignored. A syntax or
+evaluation error is reported on standard error without losing previous definitions.
+Send EOF (usually Ctrl-D on Unix) to exit.
+
+### Running a script
+
+Pass `--batch` to read a script from standard input without prompts:
+
+```sh
+cabal run -v0 hasp -- --batch < script.lisp
+```
+
+For example, this script prints `1` and `2` on separate lines:
+
+```lisp
+(def a 1)
+(if a
+    2
+    3)
+```
+
+Batch mode accepts forms across lines and more than one form per line. It prints
+each result to standard output. On the first error, it reports the error to
+standard error, exits with status 1, and does not evaluate the rest of the script.
+
+### Testing
+
+Run `cabal test` (or `make test`) to exercise both modes against the built
+executable. The tests do not need network access.
 
 ## Language Features
 
@@ -56,7 +84,7 @@ Integers and symbols are the basic building blocks:
 
 ### Conditionals
 
-The `if` form evaluates the first branch when the condition is non-zero, and the second branch when zero:
+Only the integer `0` is false. `if` evaluates exactly one branch:
 
 ```lisp
 > (if 1 2 3)
@@ -98,6 +126,21 @@ Combine `def` and `lambda` to define named functions:
 2
 > (f 0)
 3
+```
+
+Arguments are evaluated before the function body runs. Parameter bindings
+are temporary and can shadow names from the caller. A function looks up free names
+in the caller's environment; it does not capture the environment where it was
+defined. A `def` executed as the function body, or as its selected `if` branch,
+still updates the session.
+
+### Quoting
+
+Use `quote` to return a symbol or list without evaluating it:
+
+```lisp
+> (quote (hello 42))
+(hello 42)
 ```
 
 ## License

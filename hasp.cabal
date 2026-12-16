@@ -1,11 +1,15 @@
 cabal-version:   3.0
 name:            hasp
 version:         0.1.0.0
+synopsis:        A small Lisp interpreter written in Haskell
+description:     A Lisp interpreter with an interactive REPL and a batch mode.
+category:        Language
 license:         Apache-2.0
 license-file:    LICENSE
 maintainer:      conao3@gmail.com
 author:          conao3
 build-type:      Simple
+extra-doc-files: README.md docs/assets/banner.png
 
 executable hasp
     main-is:          Main.hs
@@ -13,3 +17,12 @@ executable hasp
     default-language: Haskell2010
     ghc-options:      -Wall
     build-depends:    base ^>=4.21.3.0
+
+test-suite hasp-test
+    type:               exitcode-stdio-1.0
+    main-is:            Main.hs
+    hs-source-dirs:     test
+    default-language:   Haskell2010
+    ghc-options:        -Wall
+    build-depends:      base ^>=4.21.3.0, process >=1.6 && <1.7
+    build-tool-depends: hasp:hasp

@@ -1,8 +1,8 @@
-all:
-
-.PHONY: all
+.PHONY: all build test
 all: build
 
-.PHONY: build
 build:
 	cabal build
+
+test:
+	cabal test
