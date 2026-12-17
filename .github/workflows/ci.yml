@@ -1,0 +1,36 @@
+name: CI
+
+"on":
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: "9.12.5"
+          cabal-version: "3.14.2.0"
+          cabal-update: false
+      - name: Check package metadata
+        run: cabal check
+      - name: Use only packages bundled with GHC
+        run: |
+          printf 'active-repositories: :none\n' > cabal.project.local
+      - name: Build
+        run: cabal build --offline
+      - name: Test the CLI
+        run: cabal test --offline --test-show-details=direct
